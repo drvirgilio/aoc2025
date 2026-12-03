@@ -39,20 +39,8 @@ part1 = |input| {
 				mid = digits.len() / 2
 				left = digits.sublist({ start: 0, len: mid })
 				right = digits.sublist({ start: mid, len: mid })
-				eq_list = List.map2(
-					left,
-					right,
-					|a, b| {
-						a == b
-					},
-				)
-				eq = eq_list.fold(
-					True,
-					|state, item| {
-						state and item
-					},
-				)
-				if eq {
+
+				if left == right {
 					$sum = $sum + n
 					# dbg n
 				}
